@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#06f" />
+    <meta http-equiv="expires" content="-1" />
+
+    <link rel="stylesheet" href="asset/style/output.css" />
+    <title>Status | Hotspot</title>
+    
+    <script>
+      const isDark = localStorage.theme === "dark" ||
+      (!("theme" in localStorage) && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    document.documentElement.classList.toggle("dark", isDark);
+    </script>
+    $(if refresh-timeout)
+    <meta http-equiv="refresh" content="$(refresh-timeout-secs)" />
+    $(endif) 
+    
+    <script>
+      function openLogout() {
+        if (window.name != "hotspot_status") return true;
+        window.location.href = "login.html";
+        open(
+          "$(link-logout)",
+          "hotspot_logout",
+          "toolbar=0,location=0,directories=0,status=0,menubars=0,resizable=1,width=280,height=250",
+        );
+        window.close();
+        return false;
+      }
+    </script>
+  </head>
+
+  <body>
+    <div
+      class="flex min-h-screen items-center justify-center bg-white px-1 py-4"
+    >
+      <div
+        class="animate-fadein relative mx-auto w-full max-w-md rounded-xl bg-gradient-to-br from-[#ed2788] via-[#d34dcc] to-[#7624a7] dark:from-sky-300 dark:via-sky-500 dark:to-sky-300 p-4 shadow-xl md:p-6"
+      >
+      
+        <div class="mb-4 text-center">
+          <div class="flex items-center justify-center gap-2 mb-1">
+            <!-- Icon user/profile -->
+            <svg class="w-8 h-8 text-white/90 drop-shadow-sm" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+            </svg>
+            <h1
+              class="text-xl font-extrabold text-white drop-shadow-lg md:text-2xl"
+            >
+              Hai, $(username)
+            </h1>
+          </div>
+          <p class="text-base font-medium text-white">
+            <span id="salam">Good morning</span>, <span id="jam"></span>
+          </p>
+        </div>
+        <div class="mb-4 grid grid-cols-1 gap-2 ">
+          <div
+            class="flex flex-col rounded-lg border border-fuchsia-200 dark:border-sky-200 bg-white  p-2 shadow-lg"
+          >
+            <span
+              class="text-xs font-semibold text-fuchsia-600 "
+              >IP Address</span
+            >
+            <span class="text-base font-bold text-fuchsia-600 dark:text-sky-500">$(ip)</span>
+          </div>
+          <div
+            class="flex flex-col rounded-lg border border-fuchsia-200 dark:border-sky-200 bg-white  p-2 shadow"
+          >
+            <span
+              class="text-xs font-semibold text-fuchsia-600 "
+              >MAC Address</span
+            >
+            <span class="text-base font-bold text-fuchsia-600 dark:text-sky-500">$(mac)</span>
+          </div>
+          <div
+            class="flex flex-col rounded-lg border border-fuchsia-200 dark:border-sky-200 bg-white  p-2 shadow"
+          >
+            <span
+              class="text-xs font-semibold text-fuchsia-600 "
+              >Sisa Kuota</span
+            >
+            <span class="text-base font-bold text-fuchsia-600 dark:text-sky-500"
+              >$(if remain-bytes-total)$(remain-bytes-total-nice)$(else)Unlimited$(endif)</span
+            >
+          </div>
+          <div
+            class="flex flex-col rounded-lg border border-fuchsia-200 dark:border-sky-200 bg-white  p-2 shadow"
+          >
+            <span
+              class="text-xs font-semibold text-fuchsia-600 "
+              >Status Refresh</span
+            >
+            <span class="text-base font-bold text-fuchsia-600 dark:text-sky-500"
+              >$(if refresh-timeout)$(refresh-timeout)$(else)1m$(endif)</span
+            >
+          </div>
+        </div>
+        <form
+          action="$(link-logout)"
+          name="logout"
+          onSubmit="return openLogout()"
+        >
+          <button
+            class="mt-1 flex w-full items-center justify-center rounded-md bg-gradient-to-r from-fuchsia-500 via-pink-500 to-purple-500 dark:from-cyan-400 dark:via-sky-400 dark:to-cyan-400 py-2 text-lg font-bold text-white shadow-lg ring-0 transition-all duration-200  focus:ring-2 focus:ring-fuchsia-300/40 dark:focus:ring-pink-300/40 active:scale-95 disabled:pointer-events-none disabled:scale-100 disabled:opacity-60 disabled:shadow-none disabled:grayscale"
+          >
+            Logout
+          </button>
+        </form>
+      </div>
+    </div>
+    <script>
+      // Jam digital
+      function updateJam() {
+        const now = new Date();
+        const jam = now.toLocaleTimeString("en-US", { hour12: false });
+
+        const jamElement = document.getElementById("jam");
+        const salamElement = document.getElementById("salam");
+
+        if (jamElement) {
+          jamElement.textContent = jam;
+        }
+
+        // Ambil jam saja dari string waktu
+        const hour = now.getHours(); // Mendapatkan jam dalam format number
+
+        if (salamElement) {
+          if (hour >= 5 && hour < 10) {
+            salamElement.textContent = "Selamat Pagi";
+          } else if (hour >= 10 && hour < 16) {
+            salamElement.textContent = "Selamat Siang";
+          } else if (hour >= 16 && hour < 19) {
+            salamElement.textContent = "Selamat Sore";
+          } else {
+            salamElement.textContent = "Selamat Malam";
+          }
+        }
+      }
+
+      // Tunggu DOM selesai dimuat sebelum menjalankan fungsi
+      document.addEventListener("DOMContentLoaded", function () {
+        updateJam();
+        setInterval(updateJam, 1000);
+      });
+
+
+      async function getvoucher() {
+        const response = await fetch("https://ruwira.my.id/karl/vouchermikrotik/api.php?profile=6-jam");
+        const {data} = await response.json;
+        console.log("test voucher: " + data);
+        
+      }
+
+      getvoucher();
+    </script>
+  </body>
+</html>

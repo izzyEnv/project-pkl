@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="shortcut icon" href="./favicon.ico" />
+    <link rel="stylesheet" href="/asset/style/output.css" />
+    <meta name="theme-color" content="#06f" />
+    <title>Success | Hotspot</title>
+    $(if refresh-timeout)
+    <script>
+ 
+      setTimeout(function () {
+        location.href = "$(link-status)";
+      }, 1000);   
+    </script>
+    $(endif)
+  </head>
+  <body>
+    <div class="min-h-screen flex items-center justify-center bg-gradient-to-br from-fuchsia-100 via-pink-50 to-purple-100 px-4 py-8 ">
+      <div class="flex flex-col items-center justify-center gap-4">
+        <div class="relative h-20 w-20">
+          <div class="absolute -inset-3 rounded-full bg-gradient-to-r from-cyan-400/20 via-fuchsia-400/20 to-sky-400/20 blur-xl"></div>
+          <div class="absolute inset-0 rounded-full border-[6px] border-white/20"></div>
+          <div class="absolute inset-0 rounded-full border-[6px] border-t-transparent border-r-cyan-400 border-b-sky-400 border-l-cyan-300 animate-spin"></div>
+          <div class="absolute inset-2 rounded-full border-[4px] border-t-transparent border-r-indigo-400 border-b-cyan-300 border-l-sky-400 animate-[spin_1.6s_linear_infinite_reverse]"></div>
+          <div class="absolute inset-[38%] rounded-full bg-gradient-to-br from-cyan-400 to-sky-400 animate-ping"></div>
+        </div>
+        <p class="sr-only text-black">Menyambungkan...</p>
+      </div>
+    </div>
+    <script>document.title = `Success | ${window.location.hostname}`;</script>
+  </body>
+</html>

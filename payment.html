@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+  <head>
+  <style>
+    /* Popup smooth animation classes */
+    .popup-overlay { opacity: 0; pointer-events: none; transition: opacity 360ms cubic-bezier(0.22, 1, 0.36, 1); will-change: opacity; }
+    .popup-overlay.is-open { opacity: 1; pointer-events: auto; }
+
+    .popup-container { transform: translateY(24px) scale(0.965); opacity: 0; transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1), opacity 360ms cubic-bezier(0.22, 1, 0.36, 1); will-change: transform, opacity; }
+    .popup-container.is-open { transform: translateY(0) scale(1); opacity: 1; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .popup-overlay, .popup-container { transition: none; }
+    }
+  </style>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pembayaran</title>
+    <link rel="stylesheet" href="/asset/style/output.css" />
+
+    <script>
+      const isDark = localStorage.theme === "dark" ||
+      (!("theme" in localStorage) && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    document.documentElement.classList.toggle("dark", isDark);
+    </script>
+    <style>
+      /* Animasi fade-in untuk card utama */
+      .animate-fadein {
+        animation: fadeInCard 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      @keyframes fadeInCard {
+        0% {
+          opacity: 0;
+          transform: scale(0.96) translateY(30px);
+        }
+        100% {
+          opacity: 1;
+          transform: scale(1) translateY(0);
+        }
+      }
+      /* Animasi popup scale/fade */
+      .animate-popup {
+        animation: popupIn 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      @keyframes popupIn {
+        0% {
+          opacity: 0;
+          transform: scale(0.92);
+        }
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+      /* Border glow effect */
+      .border-glow {
+        box-shadow:
+          0 0 0 3px #ed2788cc,
+          0 8px 32px 0 #d34dcc55;
+      }
+      /* Smooth transition for all buttons and links */
+      .transition-smooth {
+        transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      /* Subtle glass effect for popup */
+      .glass {
+        background: linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.18) 0%,
+          rgba(255, 255, 255, 0.08) 100%
+        );
+        backdrop-filter: blur(8px);
+      }
+    </style>
+  </head>
+  <body class="dark:bg-slate-900">
+    <div
+      class="flex min-h-screen items-center justify-center bg-white px-2 py-8 scrollbar-hide"
+    >
+      <div
+        class="receipt-card animate-fadein relative mx-auto w-full max-w-lg rounded-2xl bg-gradient-to-br from-[#ed2788] via-[#d34dcc] to-[#7624a7] dark:from-sky-300 dark:via-sky-500 dark:to-sky-300 p-6 shadow-2xl md:p-10"
+      >
+        <!-- Header Section -->
+        <div class="header">
+          <div class="date-status">
+            <br />
+            <span
+              class="status text-lg font-bold tracking-wide text-white drop-shadow-lg"
+              id="paymentMethod"
+              >-</span
+            >
+          </div>
+        </div>
+
+        <!-- Success Icon and Message -->
+        <div class="success-section mb-4 text-center">
+          <h2
+            class="success-message animate-fadein mb-2 text-2xl font-extrabold tracking-wide text-white drop-shadow-lg"
+          >
+            Payment Details
+          </h2>
+        </div>
+
+        <!-- Payment Details -->
+        <div class="payment-details space-y-3 md:space-y-4 scrollbar-hide">
+          <div class="rounded-2xl bg-white/10 backdrop-blur-sm p-3 md:p-4 shadow-sm">
+            <div class="detail-row transition-smooth flex items-center justify-between rounded-xl px-2 py-1 hover:bg-white/10">
+              <span class="label font-semibold text-white">ID Transaksi:</span>
+              <span class="value font-bold text-white " id="id">-</span>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-white/10 backdrop-blur-sm p-3 md:p-4 shadow-sm">
+            <div class="detail-row transition-smooth flex items-center justify-between rounded-xl px-2 py-1 hover:bg-white/10">
+              <span class="label font-semibold text-white">Metode Pembayaran:</span>
+              <span class="value font-bold text-white " id="Method">-</span>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-white/10 backdrop-blur-sm p-3 md:p-4 shadow-sm">
+            <div class="detail-row transition-smooth flex items-center justify-between rounded-xl px-2 py-1 hover:bg-white/10">
+              <span class="label font-semibold text-white">Jumlah Bayar:</span>
+              <span class="value font-bold text-white " id="netAmount">Rp 0</span>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-white/10 backdrop-blur-sm p-3 md:p-4 shadow-sm">
+            <div class="detail-row transition-smooth flex items-center justify-between rounded-xl px-2 py-1 hover:bg-white/10">
+              <span class="label font-semibold text-white">Fee Admin:</span>
+              <span class="value font-bold text-white " id="adminFee">Rp 0</span>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-white/10 backdrop-blur-sm p-3 md:p-4 shadow-sm">
+            <div class="detail-row transition-smooth flex items-center justify-between rounded-xl px-2 py-1 hover:bg-white/10">
+              <span class="label font-semibold text-white">Total Bayar:</span>
+              <span class="value text-xl font-bold text-white" id="totalAmount">Rp 0</span>
+            </div>
+          </div>
+          <div
+            id="bg-link"
+            class="detail-row payment-instruction transition-smooth mt-4 rounded-xl px-2 py-2 hover:bg-white/10"
+          >
+            <span class="label font-semibold text-white" id="text-bayar"
+              >Silahkan Lakukan Pembayaran:</span
+            >
+            <div class="payment-link-container mt-2 w-full">
+              <a
+                href=""
+                class="payment-link overflow-wrap block w-full font-bold break-words whitespace-normal text-fuchsia-100 dark:text-sky-100 underline transition hover:text-white"
+                id="pembayaran"
+                target="_blank"
+              ></a>
+            </div>
+            <div class="detail-row mt-2 w-full">
+              <span
+                class="label overflow-wrap block w-full font-bold break-words whitespace-normal text-white"
+                id="codeva"
+              ></span>
+            </div>
+          </div>
+
+          <!-- qr kode -->
+          <div class="wrapper animate-fadein my-4 flex justify-center">
+            <div
+              id="qrcode"
+              class="rounded-lg  bg-white p-2 shadow-lg"
+            ></div>
+          </div>
+
+          <div
+            class="detail-row transition-smooth flex items-center justify-between rounded-xl px-2 py-1 hover:bg-white/10"
+          >
+            <span class="label font-semibold text-white/80">Status:</span>
+            <span class="value font-bold text-white" id="status"></span>
+          </div>
+          <div class="detail-row">
+            <div class="button-wrapper mt-6 flex justify-center">
+              <button
+                id="payButton"
+                type="button"
+                class="transition-smooth rounded-lg bg-gradient-to-r from-fuchsia-500 via-pink-500 to-purple-500 dark:from-cyan-400 dark:via-sky-400 dark:to-cyan-400 px-6 py-2 font-bold text-white shadow-xl ring-0 hover:scale-105 hover:shadow-2xl focus:ring-2 focus:ring-fuchsia-300/40 dark:focus:ring-pink-300/40 active:scale-95"
+              >
+                Lanjutkan Pembayaran
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Popup Pembayaran Berhasil -->
+    <div
+      id="popupOverlay"
+      class="popup-overlay bg-opacity-60 fixed inset-0 z-50 hidden items-center justify-center bg-black/40 transition-all duration-500 ease-out"
+    >
+      <div
+        id="popupContainer"
+        class="popup-container relative mx-auto flex w-full max-w-sm translate-y-8 scale-95 flex-col items-center rounded-2xl bg-gradient-to-br from-[#ed2788] via-[#d34dcc] to-[#7624a7] dark:from-cyan-500 dark:via-sky-400 dark:to-cyan-500 p-6 opacity-0 shadow-2xl transition-all duration-500 ease-out data-[open=true]:translate-y-0 data-[open=true]:scale-100 data-[open=true]:opacity-100 md:p-8"
+      >
+        <div id="spinner" class="spinner mb-4"></div>
+        <div
+          id="successIcon"
+          class="success-icon mb-2 translate-y-4 text-4xl opacity-0 drop-shadow-lg transition-all delay-200 duration-500 data-[open=true]:translate-y-0 data-[open=true]:opacity-100"
+        >
+          ✔️
+        </div>
+        <div
+          id="title"
+          class="title mb-2 translate-y-4 text-xl font-bold text-white opacity-0 transition-all delay-300 duration-500 data-[open=true]:translate-y-0 data-[open=true]:opacity-100"
+        >
+          Tagihan Dibayar
+        </div>
+        <div
+          id="message"
+          class="message mb-4 translate-y-4 text-center text-white/90 opacity-0 transition-all delay-500 duration-500 data-[open=true]:translate-y-0 data-[open=true]:opacity-100"
+        >
+          Pembayaran tagihan sebesar <strong id="paymentAmount">Rp 0</strong
+          ><br />
+          berhasil, Anda dapat melihat<br />
+          tagihan yang sudah dibayar pada halaman riwayat pembelian
+        </div>
+        <a
+          href="#"
+          id="backBtn"
+          class="btn translate-y-4 rounded-lg bg-white/80 px-4 py-2 font-bold text-fuchsia-600 dark:text-sky-400 opacity-0 shadow transition-all delay-700 duration-300 hover:scale-105  data-[open=true]:translate-y-0 data-[open=true]:opacity-100"
+          >← Lanjut</a
+        >
+      </div>
+    </div>
+
+    <div class="form-footer"></div>
+
+    <script src="/asset/lib/qrcode.min.js"></script>
+    <script src="/asset/lib/md5.js"></script>
+    <script type="module" src="/asset/js/payment.js"></script>
+  </body>
+</html>

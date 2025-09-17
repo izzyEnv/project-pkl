@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rincian Pembelian Voucher</title>
+    <link rel="stylesheet" href="/asset/style/output.css" />
+    
+    <script>
+      const isDark = localStorage.theme === "dark" ||
+      (!("theme" in localStorage) && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    document.documentElement.classList.toggle("dark", isDark);
+    </script>
+
+    <style>
+      /* Style untuk menampilkan popup konfirmasi */
+      #confirmModal.show-modal {
+        opacity: 1 !important;
+        pointer-events: auto !important;
+        transform: scale(1) !important;
+        transition:
+          opacity 0.3s,
+          transform 0.3s;
+      }
+    </style>
+  </head>
+  <body class="dark:bg-slate-900">
+    <div
+      class="min-h-screen flex items-center justify-center bg-white  py-8 px-2">
+      <div
+        class="voucher-card w-full max-w-lg mx-auto rounded-2xl shadow-2xl bg-gradient-to-br from-[#ed2788] via-[#d34dcc] to-[#7624a7] dark:from-cyan-500 dark:via-sky-400 dark:to-cyan-400 p-6 md:p-10 relative animate-fadein">
+        <!-- Header -->
+        <div class="header">
+          <h1
+            class="text-2xl font-extrabold text-white drop-shadow-lg mb-2 tracking-wide animate-fadein">
+            Rincian Pembelian Voucher
+          </h1>
+          <div class="divider h-1 bg-white/80 rounded-full mb-4"></div>
+        </div>
+
+        <!-- Item yang dibeli -->
+        <div class="section mb-6">
+          <h2 class="text-lg font-bold text-white/90 mb-1 ">
+            Item yang dibeli :
+          </h2>
+          <div class="flex justify-between items-center mb-3 ">
+          
+            <h2 class="text-lg font-bold text-white">
+              Voucher Hotspot : 
+            </h2>
+            <span id="profile" class="text-xl font-semibold text-white ml-4">-</span>
+          </div>
+          <div
+            class="item-row flex justify-between items-center mb-1 px-2 py-1 rounded-xl transition-smooth hover:bg-white/10 ">
+            <span class="label text-white font-semibold">Username:</span>
+            <span class="value text-white font-bold text-xl" id="username">-</span>
+          </div>
+          <div
+            class="item-row flex justify-between items-center mb-1 px-2 py-1 rounded-xl transition-smooth hover:bg-white/10">
+            <span class="label text-white font-semibold">Password:</span>
+            <span class="value text-white font-bold text-xl" id="password">-</span>
+          </div>
+        </div>
+
+        <!-- Rincian nominal -->
+        <div class="section mb-6">
+          <h2 class="text-lg font-bold text-white/90 mb-2">
+            Rincian nominal :
+          </h2>
+          <div class="detail-table space-y-1">
+            <div
+              class=" flex justify-between items-center px-2 py-1 rounded-xl transition-smooth hover:bg-white/10">
+              <span class="label text-white font-semibold">Id</span>
+              <span class="value text-white font-bold" id="id">-</span>
+            </div>
+            <div
+              class=" flex justify-between items-center px-2 py-1 rounded-xl transition-smooth hover:bg-white/10">
+              <span class="label text-white font-semibold"
+                >Nominal Bayar</span
+              >
+              <span class="value text-white font-bold" id="nominalBayar"
+                >-</span
+              >
+            </div>
+            <div
+              class=" flex justify-between items-center px-2 py-1 rounded-xl transition-smooth hover:bg-white/10">
+              <span class="label text-white font-semibold">Admin</span>
+              <span class="value text-white font-bold" id="fee">-</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Total Bayar -->
+        <div class="total-section mb-6">
+          <div class="divider h-1 bg-white/80 rounded-full mb-2"></div>
+          <div
+            class="total-row flex justify-between items-center px-2 py-2 rounded-xl bg-white/10">
+            <span class="label text-white font-bold text-lg">Total Bayar</span>
+            <span
+              class="value text-white font-extrabold text-xl"
+              id="totalBayar"
+              >-</span
+            >
+          </div>
+        </div>
+
+        <!-- Button -->
+        <div class="button-wrapper flex justify-center mt-6">
+          <button
+            id="backButton"
+            class="btn px-8 py-3 rounded-lg font-bold bg-gradient-to-r from-fuchsia-500 via-pink-500 to-purple-500 dark:from-cyan-400 dark:via-sky-400 dark:to-cyan-400 text-white shadow-xl transition-all duration-200 ring-0 focus:ring-2 focus:ring-fuchsia-300/40 dark:focus:ring-pink-300/40 active:scale-95 hover:shadow-2xl hover:scale-105">
+            ← Kembali
+          </button>
+        </div>
+      </div>
+    </div>
+    
+    
+    <div id="confirmModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 bg-opacity-60 transition-all duration-300 opacity-0 pointer-events-none scale-95">
+        <div class="w-full max-w-sm mx-auto rounded-2xl shadow-2xl bg-gradient-to-br from-[#ed2788] via-[#d34dcc] to-[#7624a7] dark:from-cyan-400 dark:via-sky-400 dark:to-cyan-400 p-6 relative px-4 md:px-6 animate-modal-in">
+          <div class="mb-4 text-center">
+            <h2 class="text-2xl font-bold text-white mb-2">Konfirmasi</h2>
+          </div>
+          <div class="mb-6 text-center">
+            <p class="text-white/90 font-medium">apakah kamu benar benar yakin ingin keluar?</p>
+          </div>
+          <div class="flex justify-between items-center gap-4 mt-6">
+             <button id="cancelButton" class="w-1/2 py-2 rounded-lg font-semibold bg-white/80 text-fuchsia-600 dark:text-sky-400 hover:bg-slate-400 dark:hover:bg-redline/10 transition-all shadow hover:text-white">Batal</button>
+            <button id="okButton" class="w-1/2 py-2 rounded-lg font-semibold bg-white/80 text-fuchsia-600 dark:text-sky-400 hover:bg-slate-400 dark:hover:bg-redline/10 transition-all shadow hover:text-white">OK</button>
+          </div>
+        </div>
+      </div>
+    <script type="module" src="/asset/js/history.js"></script>
+  </body>
+</html>

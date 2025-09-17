@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="id" class="">
+
+  <head>
+  <style>
+    /* Style untuk menampilkan popup konfirmasi */
+    #confirmModal.show-modal {
+      opacity: 1 !important;
+      pointer-events: auto !important;
+      transform: scale(1) !important;
+      transition: opacity 0.3s, transform 0.3s;
+    }
+     /* Loading animation */
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+  
+  .animate-spin {
+    animation: spin 1s linear infinite;
+  }
+  
+  /* Smooth transitions */
+  .voucher-transition {
+    transition: opacity 0.3s ease-in-out;
+  }
+  
+  .voucher-fade-in {
+    opacity: 0;
+    animation: fadeIn 0.5s ease-in-out forwards;
+  }
+  
+  @keyframes fadeIn {
+    to { opacity: 1; }
+  }
+  </style>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#06f" />
+    <!-- Link ke CSS -->
+    <link rel="stylesheet" href="asset/style/output.css" />
+    <title>Hotspot | Login</title>
+  <script>
+    // On page load or when changing themes, best to add inline in `head` to avoid FOUC
+    const isDark = localStorage.theme === "dark" ||
+      (!("theme" in localStorage) && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    document.documentElement.classList.toggle("dark", isDark);
+    // Set dark-toggle checkbox sesuai mode
+    window.addEventListener('DOMContentLoaded', function() {
+      var darkToggle = document.getElementById('dark-toggle');
+      if (darkToggle) darkToggle.checked = isDark;
+    });
+  </script>
+</head>
+
+<body class="overflow-hidden bg-fuchsia-200 dark:bg-sky-200">
+  <!-- form mikrotik -->
+  $(if chap-id)
+    <form
+      name="sendin"
+      action="$(link-login-only)"
+      method="post"
+      style="display: none"
+    >
+      <input type="hidden" name="username" />
+      <input type="hidden" name="password" />
+      <input type="hidden" name="dst" value="$(link-orig)" />
+      <input type="hidden" name="popup" value="true" />
+    </form>
+$(endif)
+
+ <header class="relative h-60 sm:w-full max-w-128 sm:mx-auto overflow-hidden">
+  <!-- Gradient Background -->
+  <div class="absolute inset-0 bg-gradient-to-r from-purple-600 via-pink-500 to-pink-300 dark:bg-gradient-to-r dark:from-sky-300 dark:via-sky-500 dark:to-cyan-500 rounded-2xl"></div>
+  
+<!-- Toggle Dark/Light -->
+<div class="absolute top-2 right-2 sm:top-3 sm:right-3 md:top-3 md:right-3 lg:top-4 lg:right-4 xl:top-5 xl:right-5 2xl:top-6 2xl:right-6 z-20 pointer-events-auto">
+  <label class="inline-flex items-center relative ">
+    <input class="peer z-10 hidden" id="dark-toggle" type="checkbox" />
+    <div
+      class="relative w-14 h-7 bg-white peer-checked:bg-sky-300 rounded-full after:absolute after:content-[''] after:w-5 after:h-5 after:bg-gradient-to-r from-orange-500 to-yellow-400 peer-checked:after:from-zinc-900 peer-checked:after:to-zinc-900 after:rounded-full after:top-1 after:left-1 peer-checked:after:translate-x-7 shadow-sm duration-300 after:duration-300 after:shadow-md">
+        </div>
+    <svg height="0" width="100" viewBox="0 0 24 24" data-name="Layer 1"
+      xmlns="http://www.w3.org/2000/svg"
+      class="fill-white peer-checked:opacity-60 absolute w-4 h-4 left-2 top-1.5">
+      <path
+        d="M12,17c-2.76,0-5-2.24-5-5s2.24-5,5-5,5,2.24,5,5-2.24,5-5,5ZM13,0h-2V5h2V0Zm0,19h-2v5h2v-5ZM5,11H0v2H5v-2Zm19,0h-5v2h5v-2Zm-2.81-6.78l-1.41-1.41-3.54,3.54,1.41,1.41,3.54-3.54ZM7.76,17.66l-1.41-1.41-3.54,3.54,1.41,1.41,3.54-3.54Zm0-11.31l-3.54-3.54-1.41,1.41,3.54,3.54,1.41-1.41Zm13.44,13.44l-3.54-3.54-1.41,1.41,3.54,3.54,1.41-1.41Z">
+      </path>
+
+    </svg>
+    <svg height="0" width="100" viewBox="0 0 24 24" data-name="Layer 1"
+      xmlns="http://www.w3.org/2000/svg"
+      class="fill-black opacity-60 peer-checked:opacity-70 peer-checked:fill-white absolute w-4 h-4 right-2 top-1.5">
+      <path
+        d="M12.009,24A12.067,12.067,0,0,1,.075,10.725,12.121,12.121,0,0,1,10.1.152a13,13,0,0,1,5.03.206,2.5,2.5,0,0,1,1.8,1.8,2.47,2.47,0,0,1-.7,2.425c-4.559,4.168-4.165,10.645.807,14.412h0a2.5,2.5,0,0,1-.7,4.319A13.875,13.875,0,0,1,12.009,24Zm.074-22a10.776,10.776,0,0,0-1.675.127,10.1,10.1,0,0,0-8.344,8.8A9.928,9.928,0,0,0,4.581,18.7a10.473,10.473,0,0,0,11.093,2.734.5.5,0,0,0,.138-.856h0C9.883,16.1,9.417,8.087,14.865,3.124a.459.459,0,0,0,.127-.465.491.491,0,0,0-.356-.362A10.68,10.68,0,0,0,12.083,2ZM20.5,12a1,1,0,0,1-.97-.757l-.358-1.43L17.74,9.428a1,1,0,0,1,.035-1.94l1.4-.325.351-1.406a1,1,0,0,1,1.94,0l.355,1.418,1.418.355a1,1,0,0,1,0,1.94l-1.418.355-.355,1.418A1,1,0,0,1,20.5,12ZM16,14a1,1,0,0,0,2,0A1,1,0,0,0,16,14Zm6,4a1,1,0,0,0,2,0A1,1,0,0,0,22,18Z">
+      </path>
+    </svg>
+      </label>
+    </div>
+  
+  <!-- Awan Glow -->
+  <div class="absolute inset-0 pointer-events-none">
+    <!-- Awan 1 -->
+    <span class="absolute top-4 left-4 w-20 h-10 bg-white/20 rounded-full shadow-[0_0_12px_rgba(255,255,255,0.2)] animate-float-cloud1"></span>
+    <!-- Awan 2 -->
+    <span class="absolute top-8 left-32 w-16 h-8 bg-white/15 rounded-full shadow-[0_0_10px_rgba(255,255,255,0.18)] animate-float-cloud2"></span>
+    <!-- Awan 3 -->
+    <span class="absolute top-14 left-56 w-12 h-6 bg-white/18 rounded-full shadow-[0_0_8px_rgba(255,255,255,0.18)] animate-float-cloud3"></span>
+    <!-- Awan 4 -->
+    <span class="absolute top-12 right-8 w-24 h-12 bg-white/20 rounded-full shadow-[0_0_14px_rgba(255,255,255,0.22)] animate-float-cloud1"></span>
+    <!-- Awan 5 -->
+    <span class="absolute top-6 right-28 w-18 h-9 bg-white/16 rounded-full shadow-[0_0_10px_rgba(255,255,255,0.18)] animate-float-cloud2"></span>
+    <!-- Awan 6 -->
+    <span class="absolute top-16 right-48 w-14 h-7 bg-white/14 rounded-full shadow-[0_0_9px_rgba(255,255,255,0.17)] animate-float-cloud3"></span>
+
+    <!-- Awan 7 -->
+    <span class="absolute bottom-6 left-4 w-22 h-11 bg-white/20 rounded-full shadow-[0_0_13px_rgba(255,255,255,0.21)] animate-float-cloud1"></span>
+    <!-- Awan 8 -->
+    <span class="absolute bottom-10 left-24 w-16 h-8 bg-white/18 rounded-full shadow-[0_0_10px_rgba(255,255,255,0.18)] animate-float-cloud2"></span>
+    <!-- Awan 9 -->
+    <span class="absolute bottom-8 left-1/2 w-20 h-10 bg-white/15 rounded-full shadow-[0_0_12px_rgba(255,255,255,0.2)] animate-float-cloud3"></span>
+    <!-- Awan 10 -->
+    <span class="absolute bottom-4 right-12 w-18 h-9 bg-white/17 rounded-full shadow-[0_0_10px_rgba(255,255,255,0.2)] animate-float-cloud1"></span>
+    <!-- Awan 11 -->
+    <span class="absolute bottom-12 right-32 w-14 h-7 bg-white/14 rounded-full shadow-[0_0_8px_rgba(255,255,255,0.18)] animate-float-cloud2"></span>
+    <!-- Awan 12 -->
+    <span class="absolute bottom-10 right-56 w-12 h-6 bg-white/13 rounded-full shadow-[0_0_7px_rgba(255,255,255,0.15)] animate-float-cloud3"></span>
+  </div>
+
+  <!-- Teks "Silahkan Login terlebih dahulu" di dalam header -->
+  <div class="absolute bottom-0 left-0 right-0 flex justify-center pb-4">
+    <p class="text-white font-serif font-semibold text-xl">
+      Silahkan Login terlebih dahulu
+    </p>
+  </div>
+</header>
+
+<div class="container max-w-xl mx-auto sm:px-6">
+  <!-- Section Tab Radio terpisah -->
+  <section class="mt-17">
+    <div class="flex-col lg:w-128 lg:mx-auto w-full flex items-center mb-6 text-xl -translate-y-18">
+      <div class="w-full flex justify-center">
+        <div class="flex gap-4 translate-y-8">
+          <input type="radio" id="tab-member" name="tab" value="member" class="peer/member hidden" checked />
+          <label for="tab-member"
+            class="w-28 font-serif text-center cursor-pointer px-4 py-2 rounded-lg font-bold text-redline dark:text-white  bg-white/80 dark:bg-cyan-300/80 transition-all duration-300 hover:bg-redline/5 dark:hover:bg-sky-400 dark:hover:text-white hover:scale-102 peer-checked/member:bg-redline 
+            dark:peer-checked/member:bg-sky-600   peer-checked/member:text-white peer-checked/member:shadow-lg peer-checked/member:scale-105 shadow-lg">
+            Member
+          </label>
+
+          <input type="radio" id="tab-voucher" name="tab" value="voucher" class="peer/voucher hidden" />
+          <label for="tab-voucher"
+             class="w-28 font-serif text-center cursor-pointer px-4 py-2 rounded-lg font-bold text-redline dark:text-white  bg-white/80 dark:bg-cyan-300/80 transition-all duration-300 hover:bg-redline/5 dark:hover:bg-sky-400 dark:hover:text-white hover:scale-102 peer-checked/voucher:bg-redline 
+            dark:peer-checked/voucher:bg-sky-600 peer-checked/voucher:text-white peer-checked/voucher:shadow-lg peer-checked/voucher:scale-105 shadow-lg">
+            Voucher
+          </label>
+
+          <input type="radio" id="tab-paket" name="tab" value="paket" class="peer/paket hidden" />
+          <label for="tab-paket"
+            class="w-28 font-serif text-center cursor-pointer px-4 py-2 rounded-lg font-bold text-redline dark:text-white  bg-white/80 dark:bg-cyan-300/80 transition-all duration-300 hover:bg-redline/5 dark:hover:bg-sky-400 dark:hover:text-white hover:scale-102 peer-checked/paket:bg-redline 
+            dark:peer-checked/paket:bg-sky-600 peer-checked/paket:text-white peer-checked/paket:shadow-lg peer-checked/paket:scale-105 shadow-lg">
+            Paket
+          </label>
+        </div>
+      </div>
+    </div>
+  </section>
+
+    <!-- form login -->
+    <div
+      class="min-h-72 lg:w-128 lg:mx-auto xl:min-h-82 lg:py-20 px-20 pb-35 w-full p-5 bg-gradient-to-br from-[#ed2788] via-[#d34dcc] to-[#7624a7]  bg-contain  dark:from-sky-300 dark:via-sky-500 dark:to-sky-300 rounded-xl flex flex-col justify-start -translate-y-10">
+      
+
+      <!-- form login -->
+      <div id="form-login" class="w-full max-w-sm sm:max-w-md lg:max-w-lg xl:max-w-xl 2xl:max-w-2xl mx-auto">
+        <form id="form-member" name="login" action="$(link-login-only)" method="post" class="w-full flex flex-col items-center space-y-4 sm:space-y-5 lg:space-y-6" $(if chap-id) onSubmit="return doLogin(this)" $(endif)>
+          <input type="hidden" name="dst" value="$(link-orig)" />
+          <input type="hidden" name="popup" value="true" />
+          <div class="mb-3 sm:mb-4 lg:mb-5 w-full bg-white dark:bg-cyan-300 rounded-xl">
+          <label for="username" class="sr-only">Username</label>
+          <div class="relative">
+              <span class="absolute inset-y-0 left-0 flex items-center pl-2 sm:pl-3 lg:pl-4 text-redline">
+              <!-- Heroicon User -->
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 sm:h-6 sm:w-6 lg:h-7 lg:w-7 text-gray-800 dark:text-white"
+                  fill="currentColor" viewBox="0 0 24 24">
+                  <path fill-rule="evenodd" clip-rule="evenodd"
+                    d="M18 8a6 6 0 11-12 0 6 6 0 0112 0zm-6 9c-4.418 0-8 1.79-8 4v1h16v-1c0-2.21-3.582-4-8-4z" />
+              </svg>
+            </span>
+              <input id="username" name="username" type="text" placeholder="Username" required autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false"
+                class="w-full pl-8 sm:pl-10 lg:pl-12 pr-3 sm:pr-4 lg:pr-5 py-2 sm:py-3 lg:py-4 bg-transparent rounded-lg sm:rounded-xl lg:rounded-2xl focus:outline-none focus:ring-2 focus:ring-redline/50 
+                dark:focus:ring-white/50 
+                transition-colors text-redline dark:text-black placeholder:text-redline/50 dark:placeholder:text-black/50
+                text-sm sm:text-base lg:text-lg" />
+            </div>
+          </div>
+          <div id="input-password" class="mb-4 sm:mb-5 lg:mb-6 w-full bg-white dark:bg-cyan-300 rounded-xl">
+          <label for="password" class="sr-only">Password</label>
+          <div class="relative">
+              <span class="absolute inset-y-0 left-0 flex items-center pl-2 sm:pl-3 lg:pl-4 text-redline">
+              <!-- Heroicon Lock -->
+                <svg class="fill-current w-[20px] h-[20px] sm:w-[25px] sm:h-[25px] lg:w-[28px] lg:h-[28px] text-gray-800 dark:text-white" aria-hidden="true"
+                  xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                  <path fill-rule="evenodd"
+                    d="M8 10V7a4 4 0 1 1 8 0v3h1a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h1Zm2-3a2 2 0 1 1 4 0v3h-4V7Zm2 6a1 1 0 0 1 1 1v3a1 1 0 1 1-2 0v-3a1 1 0 0 1 1-1Z"
+                    clip-rule="evenodd" />
+              </svg>
+            </span>
+              <input id="password" name="password" type="password" required placeholder="Password" autocomplete="current-password"
+                class="w-full pl-8 sm:pl-10 lg:pl-12 pr-12 sm:pr-14 lg:pr-16 py-2 sm:py-3 lg:py-4 bg-transparent rounded-lg sm:rounded-xl lg:rounded-2xl focus:outline-none focus:ring-2 focus:ring-redline/50 
+                 dark:focus:ring-white/50 
+                transition-colors text-redline dark:text-black placeholder:text-redline/50 dark:placeholder:text-black/50
+                text-sm sm:text-base lg:text-lg" />
+              
+              <!-- Eye Icon for Password Toggle -->
+              <button type="button" id="togglePassword" class="absolute inset-y-0 right-0 flex items-center pr-3 sm:pr-4 lg:pr-5 text-redline dark:text-gray-600 hover:text-redline/80 dark:hover:text-gray-400 transition-colors">
+                <!-- Eye Open Icon (when password is hidden) -->
+                <svg id="eyeOpen" class="h-6 w-6 sm:h-7 sm:w-7 lg:h-8 lg:w-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                </svg>
+                <!-- Eye Slash Icon (when password is visible) -->
+                <svg id="eyeSlash" class="h-5 w-5 sm:h-6 sm:w-6 lg:h-7 lg:w-7 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.878 9.878L3 3m6.878 6.878L21 21"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+          $(if error)<p class="error text-sm sm:text-base lg:text-lg">$(error)</p>$(endif)
+        <button type="submit"
+            class="w-full py-2 sm:py-3 lg:py-4 font-semibold rounded-lg sm:rounded-xl lg:rounded-2xl bg-redline dark:bg-cyan-300 hover:bg-redline/80 dark:hover:bg-cyan-300/80
+            text-white dark:text-slate-600 shadow-lg hover:shadow-redline/30 transition-all 
+            text-sm sm:text-base lg:text-lg">
+          Login
+        </button>
+      </form>
+        <!-- Form Voucher -->
+        <form id="form-voucher" name="voucher" action="$(link-login-only)" method="post" class="w-full flex flex-col items-center space-y-4 sm:space-y-5 lg:space-y-6" style="display:none;" $(if chap-id) onSubmit="return doLogin(this)" $(endif)>
+          <input type="hidden" name="dst" value="$(link-orig)" />
+          <input type="hidden" name="popup" value="true" />
+          <div class="mb-4 sm:mb-5 lg:mb-6 w-full bg-white dark:bg-cyan-300 rounded-xl">
+            <label for="voucher" class="sr-only">Voucher</label>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 flex items-center pl-2 sm:pl-3 lg:pl-4 text-redline">
+                <!-- Heroicon User -->
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 sm:h-6 sm:w-6 lg:h-7 lg:w-7 text-gray-800 dark:text-white"
+                  fill="currentColor" viewBox="0 0 24 24">
+                  <path fill-rule="evenodd" clip-rule="evenodd"
+                    d="M18 8a6 6 0 11-12 0 6 6 0 0112 0zm-6 9c-4.418 0-8 1.79-8 4v1h16v-1c0-2.21-3.582-4-8-4z" />
+                </svg>
+              </span>
+              <input id="voucher" name="username" type="text" placeholder="Voucher" required autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false"
+                class="w-full pl-8 sm:pl-10 lg:pl-12 pr-3 sm:pr-4 lg:pr-5 py-2 sm:py-3 lg:py-4 bg-transparent  rounded-lg sm:rounded-xl lg:rounded-2xl focus:outline-none focus:ring-2 focus:ring-redline/50 
+                  dark:focus:ring-white/50 
+                transition-colors text-redline dark:text-slate-700 placeholder:text-redline/50 dark:placeholder:text-black/50
+                text-sm sm:text-base lg:text-lg" />
+
+                <input type="hidden" name="password" id="voucher-password" />
+            </div>
+          </div>
+          $(if error)<p class="error text-sm sm:text-base lg:text-lg">$(error)</p>$(endif)
+          <button type="submit"
+            class="w-full py-2 sm:py-3 lg:py-4 font-semibold rounded-lg sm:rounded-xl lg:rounded-2xl bg-redline dark:bg-cyan-300 hover:bg-redline/80 dark:hover:bg-cyan-300/80 text-white dark:text-slate-600 shadow-lg hover:shadow-redline/30 transition-all 
+            text-sm sm:text-base lg:text-lg">
+            Login
+          </button>
+        </form>
+      </div>
+      
+          <!-- Judul di atas tampilan voucher -->
+        <div id="judul-voucher" class="w-full text-center">
+          <p class="text-lg font-semibold text-white pb-4 hidden">Pilih Paket Voucher Anda</p>
+        </div>
+      <!-- list voucher  -->
+      <div id="list-voucher" class="w-full items-center justify-center lg:-translate-y-15 hidden">
+       
+        <!-- Loading State -->
+        <div id="voucher-loading" class="flex flex-col items-center justify-center py-12">
+          <div class="relative h-20 w-20">
+            <div class="absolute -inset-3 rounded-full bg-gradient-to-r from-pink-300/30 via-rose-300/30 to-orange-300/30 dark:from-cyan-400/20 dark:via-fuchsia-400/20 dark:to-sky-400/20 blur-xl"></div>
+            <div class="absolute inset-0 rounded-full border-[6px] border-pink-200/30 dark:border-white/20"></div>
+            <div class="absolute inset-0 rounded-full border-[6px] border-t-transparent border-r-pink-400 border-b-rose-400 border-l-redline dark:border-r-cyan-400 dark:border-b-sky-400 dark:border-l-cyan-300 animate-spin"></div>
+            <div class="absolute inset-2 rounded-full border-[4px] border-t-transparent border-r-rose-400 border-b-pink-400 border-l-redline dark:border-r-indigo-400 dark:border-b-cyan-300 dark:border-l-sky-400 animate-[spin_1.6s_linear_infinite_reverse]"></div>
+            <div class="absolute inset-[38%] rounded-full bg-gradient-to-br from-pink-400 to-rose-400 dark:from-cyan-400 dark:to-sky-400 animate-ping"></div>
+          </div>
+        </div>
+        
+        <!-- Content State (akan diisi oleh JavaScript) -->
+        <div id="voucher-content" class="hidden w-full">
+          <!-- Voucher content akan di-render di sini -->
+        </div>
+      </div>
+    </div>
+      <!-- pop up pembayaran -->
+      <div id="popup-pembayaran" class="fixed inset-0 z-60 items-center justify-center  transition-all duration-300 hidden">
+        <div class="w-full max-w-md mx-auto rounded-2xl shadow-2xl  bg-gradient-to-br from-[#ed2788] via-[#d34dcc] to-[#7624a7] dark:from-sky-300 dark:via-sky-500 dark:to-sky-300 p-6 relative px-4 md:px-6 overflow-y-auto max-h-screen">
+          <div class="mb-6 bg-white/80 dark:bg-white rounded-xl p-4 shadow border border-fuchsia-200">
+            <label for="input-hp" class="block text-redline dark:text-sky-400  font-semibold mb-1">Nomor Handphone</label>
+            <input type="tel" id="input-hp" placeholder="Masukkan nomor handphone Anda" inputmode="numeric" pattern="[0-9]{10,15}" autocomplete="tel"
+              class="w-full px-4 py-2 rounded-lg border-2 border-redline dark:border-sky-300 focus:ring-2 focus:ring-redline/40 focus:border-redline 
+              dark:focus:ring-sky-300/40 dark:focus:border-sky-400 transition-colors text-redline dark:text-sky-400 bg-transparent placeholder:text-redline/50 dark:placeholder:text-black/50 shadow-sm" />
+            <span id="hpError" class="text-xs text-red-500 hidden"></span>
+          </div>
+
+
+          <!-- Group‐group Metode Pembayaran -->
+          <div id="accordion-payment" data-accordion="collapse" class="space-y-4">
+            <!-- Pulsa Group (Radio di atas E-Wallet) -->
+            <div class="border border-fuchsia-200 dark:border-sky-200 rounded-lg bg-white/90  p-2 md:p-1.5 shadow-sm hover:bg-fuchsia-50 dark:hover:bg-sky-50 transition w-full mb-2">
+              <label for="qris" class="flex items-center gap-2 w-full cursor-pointer font-semibold text-redline dark:text-sky-400 px-2 py-2 md:px-4 md:py-3 lg:px-4 lg:py-2 transition-all duration-200">
+                <input type="radio" name="payMethod" id="qris" value="qris" class="accent-redline dark:accent-sky-400 w-5 h-5 lg:w-4 lg:h-4 border-2 border-redline dark:border-sky-400 focus:ring-redline
+                dark:focus:ring-sky-400" />
+                <img src="asset/img/qris.png" alt="QRIS" class="w-8 h-8 object-contain" /> QRIS
+              </label>
+            </div>
+            <!-- E-Wallet Group -->
+            <div class="rounded-xl border-2 border-fuchsia-200 dark:border-sky-200 bg-white/90 shadow-md transition-all">
+              <h2>
+                <button type="button"
+                  class="flex w-full items-center justify-between px-4 py-3 text-lg font-bold text-fuchsia-700 dark:text-sky-400 rounded-xl focus:outline-none transition-all hover:bg-fuchsia-50 dark:hover:bg-sky-900/30"
+                  data-accordion-target="#group-qris" aria-expanded="false" aria-controls="group-qris">
+                  <span>E-Wallet</span>
+                  <svg data-accordion-icon class="w-5 h-5 transition-transform" fill="none" stroke="currentColor"
+                    viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                  </svg>
+                </button>
+              </h2>
+              <div id="group-qris" class="hidden px-4 pb-3 transition-all duration-300">
+                <ul class="flex flex-col gap-3 mt-2">
+                
+                  <li
+                    class="border border-fuchsia-200 dark:border-cyan-200 rounded-lg bg-white/90 p-2 md:p-4 shadow-sm hover:bg-fuchsia-50 dark:hover:bg-sky-50 transition w-full">
+                    <label for="m-ovo" class="flex items-center gap-2 w-full cursor-pointer font-semibold text-redline dark:text-sky-400 px-2 py-2 md:px-4 md:py-3 lg:px-4 lg:py-2 transition-all duration-200">
+                      <input type="radio" name="payMethod" id="m-ovo" value="ovo"
+                        class="accent-redline dark:accent-sky-300 w-5 h-5 lg:w-4 lg:h-4 border-2 border-redline dark:border-sky-300 focus:ring-redline dark:focus:ring-sky-400" />
+                      <img src="asset/img/ovo.png" alt="OVO" class="w-8 h-8 object-contain" /> OVO
+                    </label>
+                  </li>
+                  <li
+                    class="flex items-center justify-between gap-2 border border-fuchsia-200 dark:border-cyan-200 rounded-lg bg-white/90  p-2 md:p-4 shadow-sm hover:bg-cyan-50 transition w-full">
+                    <input type="radio" name="payMethod" id="m-linkaja" value="linkaja"
+                      class="accent-redline dark:accent-sky-300 w-5 h-5 lg:w-4 lg:h-4 border-2 border-redline dark:border-sky-300 focus:ring-redline dark:focus:ring-sky-400" />
+                    <label for="m-linkaja" class="flex items-center gap-2 w-full cursor-pointer font-semibold text-redline dark:text-sky-400 px-2 py-2 md:px-4 md:py-3 lg:px-4 lg:py-2 transition-all duration-200">
+                      <img src="asset/img/linkaja.png" alt="LinkAja" class="w-8 h-8 object-contain" /> LinkAja
+                    </label>
+                  </li>
+                  <li
+                    class="flex items-center justify-between gap-2 border border-fuchsia-200 dark:border-cyan-200 rounded-lg bg-white/90  p-2 md:p-4 shadow-sm hover:bg-cyan-50 transition w-full">
+                    <input type="radio" name="payMethod" id="m-dana" value="dana"
+                       class="accent-redline dark:accent-sky-300 w-5 h-5 lg:w-4 lg:h-4 border-2 border-redline dark:border-sky-300 focus:ring-redline dark:focus:ring-sky-400" />
+                    <label for="m-dana" class="flex items-center gap-2 w-full cursor-pointer font-semibold text-redline dark:text-sky-400 px-2 py-2 md:px-4 md:py-3 lg:px-4 lg:py-2 transition-all duration-200">
+                      <img src="asset/img/dana.png" alt="dana" class="w-8 h-8 object-contain" /> dana
+                    </label>
+                  </li>
+                  <li
+                    class="flex items-center justify-between gap-2 border border-fuchsia-200 dark:border-cyan-200 rounded-lg bg-white/90  p-2 md:p-4 shadow-sm hover:bg-cyan-50 transition w-full">
+                    <input type="radio" name="payMethod" id="m-shopeepay" value="shopeepay"
+                       class="accent-redline dark:accent-sky-300 w-5 h-5 lg:w-4 lg:h-4 border-2 border-redline dark:border-sky-300 focus:ring-redline dark:focus:ring-sky-400" />
+                    <label for="m-shopeepay" class="flex items-center gap-2 w-full cursor-pointer font-semibold text-redline dark:text-sky-400 px-2 py-2 md:px-4 md:py-3 lg:px-4 lg:py-2 transition-all duration-200">
+                      <img src="asset/img/shopeepay.png" alt="shopeepay" class="w-8 h-8 object-contain" /> ShopeePay
+                    </label>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <!-- Alfa Group -->
+            <div class="rounded-xl border-2 border-fuchsia-200 dark:border-sky-200 bg-white/90 shadow-md transition-all">
+              <h2>
+                <button type="button"
+                  class="flex w-full items-center justify-between px-4 py-3 text-lg font-bold text-fuchsia-700 dark:text-sky-400 rounded-xl focus:outline-none transition-all hover:bg-fuchsia-50 dark:hover:bg-sky-800/30"
+                  data-accordion-target="#group-alfa" aria-expanded="false" aria-controls="group-alfa">
+                  <span>Alfa Group</span>
+                  <svg data-accordion-icon class="w-5 h-5 transition-transform" fill="none" stroke="currentColor"
+                    viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                  </svg>
+                </button>
+              </h2>
+              <div id="group-alfa" class="hidden px-4 pb-3 transition-all duration-300">
+                <ul class="flex flex-col gap-3 mt-2">
+                  <li
+                    class="flex items-center gap-2 border border-fuchsia-200 dark:border-sky-200 rounded-lg bg-white/90 p-2 md:p-4 shadow-sm hover:bg-fuchsia-50 dark:hover:bg-sky-50 transition w-full">
+                    <input type="radio" name="payMethod" id="m-alfamart" value="alfamart"
+                      class="accent-redline dark:accent-sky-300 w-5 h-5 lg:w-4 lg:h-4 border-2 border-redline dark:border-sky-300 focus:ring-redline dark:focus:ring-sky-400" />
+                    <label for="m-alfamart" class="flex items-center gap-2 w-full cursor-pointer font-semibold text-redline dark:text-sky-400 px-2 py-2 md:px-4 md:py-3 lg:px-4 lg:py-2 transition-all duration-200">
+                      <div class="flex items-center gap-2 w-full">
+                        <img src="asset/img/alfamart.png" alt="Alfamart" class="w-8 h-8 object-contain" />
+                        <span>Alfamart</span>
+                      </div>
+                      <span id="warn-alfamart" class="text-xs text-red-500 font-semibold hidden whitespace-nowrap"></span>
+                    </label>
+                  </li>
+                  <li
+                      class="flex items-center gap-2 border border-fuchsia-200 dark:border-sky-200 rounded-lg bg-white/90 p-2 md:p-4 shadow-sm hover:bg-fuchsia-50 dark:hover:bg-cyan-50 transition w-full">
+                    <input type="radio" name="payMethod" id="m-indomaret" value="indomaret"
+                        class="accent-redline dark:accent-sky-300 w-5 h-5 lg:w-4 lg:h-4 border-2 border-redline dark:border-sky-300 focus:ring-redline dark:focus:ring-sky-400" />
+                    <label for="m-indomaret" class="flex items-center gap-2 w-full cursor-pointer font-semibold text-redline dark:text-sky-400 px-2 py-2 md:px-4 md:py-3 lg:px-4 lg:py-2 transition-all duration-200">
+                      <div class="flex items-center gap-2 w-full">
+                        <img src="asset/img/indomaret.png" alt="Indomaret" class="w-8 h-8 object-contain" />
+                        <span>Indomaret</span>
+                      </div>
+                      <span id="warn-indomaret" class="text-xs text-red-500 font-semibold hidden whitespace-nowrap"></span>
+                    </label>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <!-- Bank Transfer -->
+            <div class="rounded-xl border-2 border-fuchsia-200 dark:border-sky-200 bg-white/90  shadow-md transition-all">
+              <h2>
+                <button type="button"
+                  class="flex w-full items-center justify-between px-4 py-3 text-lg font-bold text-fuchsia-700 dark:text-sky-400 rounded-xl focus:outline-none transition-all hover:bg-fuchsia-50 dark:hover:bg-sky-900/30"
+                  data-accordion-target="#group-bank" aria-expanded="false" aria-controls="group-bank">
+                  <span>Bank Transfer</span>
+                  <svg data-accordion-icon class="w-5 h-5 transition-transform" fill="none" stroke="currentColor"
+                    viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                  </svg>
+                </button>
+              </h2>
+              <div id="group-bank" class="hidden px-4 pb-3 transition-all duration-300">
+                <ul class="flex flex-col gap-3 mt-2">
+                  <li
+                    class="flex items-center gap-2 border border-fuchsia-200 rounded-lg bg-white/90  p-2 md:p-4 shadow-sm hover:bg-fuchsia-50 dark:hover:bg-sky-50 dark:border-sky-200 transition w-full">
+                    <input type="radio" name="payMethod" id="m-bca" value="bcava"
+                      class="accent-redline w-5 h-5 lg:w-4 lg:h-4 border-2 border-redline focus:ring-redline dark:accent-sky-300 dark:border-sky-300 dark:focus:ring-sky-400" />
+                    <label for="m-bca" class="flex items-center gap-2 w-full cursor-pointer font-semibold text-redline dark:text-sky-400 px-2 py-2 md:px-4 md:py-3 lg:px-4 lg:py-2 transition-all duration-200">
+                      <div class="flex items-center gap-2 w-full">
+                        <img src="asset/img/bca.png" alt="BCA" class="w-8 h-8 object-contain" />
+                        <span>BCA</span>
+                      </div>
+                      <span id="warn-bca" class="text-xs text-red-500 font-semibold hidden whitespace-nowrap"></span>
+                    </label>
+                  </li>
+                  <li
+                    class="flex items-center gap-2 border border-fuchsia-200 rounded-lg bg-white/90  p-2 md:p-4 shadow-sm hover:bg-fuchsia-50 transition w-full dark:hover:bg-sky-50 dark:border-sky-200">
+                    <input type="radio" name="payMethod" id="m-bri" value="briva"
+                      class="accent-redline w-5 h-5 lg:w-4 lg:h-4 border-2 border-redline focus:ring-redline dark:accent-sky-300 dark:border-sky-300 dark:focus:ring-sky-400" />
+                    <label for="m-bri" class="flex items-center gap-2 w-full cursor-pointer font-semibold text-redline dark:text-sky-400 px-2 py-2 md:px-4 md:py-3 lg:px-4 lg:py-2 transition-all duration-200">
+                      <div class="flex items-center gap-2 w-full">
+                        <img src="asset/img/bri.png" alt="BRI" class="w-8 h-8 object-contain" />
+                        <span>BRI</span>
+                      </div>
+                      <span id="warn-bri" class="text-xs text-red-500 font-semibold hidden whitespace-nowrap"></span>
+                    </label>
+                  </li>
+                  <li
+                    class="flex items-center gap-2 border border-fuchsia-200 rounded-lg bg-white/90  p-2 md:p-4 shadow-sm hover:bg-fuchsia-50 transition w-full dark:hover:bg-sky-50 dark:border-sky-200">
+                    <input type="radio" name="payMethod" id="m-mandiri" value="mandiriva"
+                      class="accent-redline w-5 h-5 lg:w-4 lg:h-4 border-2 border-redline focus:ring-redline dark:accent-sky-300 dark:border-sky-300 dark:focus:ring-sky-400" />
+                    <label for="m-mandiri" class="flex items-center gap-2 w-full cursor-pointer font-semibold text-redline dark:text-sky-400 px-2 py-2 md:px-4 md:py-3 lg:px-4 lg:py-2 transition-all duration-200">
+                      <div class="flex items-center gap-2 w-full">
+                        <img src="asset/img/mandiri.png" alt="Mandiri" class="w-8 h-8 object-contain" />
+                        <span>Mandiri</span>
+                      </div>
+                      <span id="warn-mandiri" class="text-xs text-red-500 font-semibold hidden whitespace-nowrap"></span>
+                    </label>
+                  </li>
+                  <li
+                    class="flex items-center gap-2 border border-fuchsia-200 rounded-lg bg-white/90  p-2 md:p-4 shadow-sm hover:bg-fuchsia-50 transition w-full dark:hover:bg-sky-50 dark:border-sky-200">
+                    <input type="radio" name="payMethod" id="m-bni" value="bniva"
+                      class="accent-redline w-5 h-5 lg:w-4 lg:h-4 border-2 border-redline focus:ring-redline dark:accent-sky-300 dark:border-sky-300 dark:focus:ring-sky-400 " />
+                    <label for="m-bni" class="flex items-center gap-2 w-full cursor-pointer font-semibold text-redline dark:text-sky-400 px-2 py-2 md:px-4 md:py-3 lg:px-4 lg:py-2 transition-all duration-200">
+                      <div class="flex items-center gap-2 w-full">
+                        <img src="asset/img/bni.png" alt="BNI" class="w-8 h-8 object-contain" />
+                        <span>BNI</span>
+                      </div>
+                      <span id="warn-bni" class="text-xs text-red-500 font-semibold hidden whitespace-nowrap"></span>
+                    </label>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        
+     
+
+          <!-- Tombol Bawah -->
+          <div class="flex justify-between items-center mt-8 gap-4">
+            <button id="batal"
+              class="w-1/2 rounded-lg font-semibold bg-white/80 text-redline dark:text-sky-400 hover:bg-redline/10 hover:text-white dark:hover:bg-white dark:hover:text-sky-400 transition-all shadow flex items-center justify-center h-12 whitespace-nowrap text-sm sm:text-base">Batal</button>
+            <button id="lanjut"
+              class="w-1/2 rounded-lg font-semibold bg-gradient-to-r from-pink-500 via-fuchsia-500 to-red-500 dark:bg-gradient-to-r dark:from-sky-300 dark:via-sky-500 dark:to-cyan-500 text-white shadow-xl flex items-center justify-center transition-all duration-200 ring-0 focus:ring-2 focus:ring-pink-300/40 dark:focus:ring-sky-300/40 hover:from-pink-400 hover:to-red-400 dark:hover:from-sky-400 dark:hover:to-cyan-400 active:scale-95 disabled:opacity-60 disabled:grayscale disabled:pointer-events-none disabled:shadow-none disabled:scale-100 h-12 whitespace-nowrap text-sm sm:text-base">
+              <span class="btn-text w-full text-center">Lanjutkan Pembayaran</span>
+              <div class="spinner hidden ml-2">
+                <span class="spinnerin hidden"></span>
+              </div>
+            </button>
+          </div>
+        </div>
+    
+        <!-- ========== END Payment Groups ========== -->
+
+      <!-- pop up konfirmasi -->
+
+      <div id="confirmModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 bg-opacity-60 transition-all duration-300 opacity-0 pointer-events-none scale-95">
+        <div class="w-full max-w-sm mx-auto rounded-2xl shadow-2xl  bg-gradient-to-br from-[#ed2788] via-[#d34dcc] to-[#7624a7] dark:bg-gradient-to-r dark:from-sky-300 dark:via-sky-400 dark:to-cyan-500 p-6 relative px-4 md:px-6 animate-modal-in">
+          <div class="mb-4 text-center">
+            <h2 class="text-2xl font-bold text-white mb-2">Konfirmasi</h2>
+          </div>
+          <div class="mb-6 text-center">
+            <p class="text-white/90 font-medium">Apakah kamu sudah yakin ingin melanjutkan pembayaran?</p>
+          </div>
+          <div class="flex justify-between items-center gap-4 mt-6">
+             <button id="cancelButton" class="w-1/2 py-2 rounded-lg font-semibold bg-white/80 text-redline dark:text-sky-400 hover:bg-redline/10 dark:hover:bg-sky-300/10 hover:text-white  transition-all shadow-lg">Batal</button>
+            <button id="okButton" class="w-1/2 py-2 rounded-lg font-semibold bg-white/80 text-redline dark:text-sky-400  hover:bg-redline/10 dark:hover:bg-sky-300/10 hover:text-white transition-all shadow-lg">OK</button>
+           
+          </div>
+        </div>
+      </div>
+      </div>
+      
+      <script src="/asset/lib/md5.js"></script>
+      <script src="/asset/lib/flowbite.min.js" defer></script>
+
+      <!-- 1. voucher.js: generate voucher card ke DOM -->
+      <script type="module" src="/asset/js/voucher.js"></script>
+
+      <!-- 2. login.js: pasang event listener pada elemen yang sudah ada (termasuk .beli-sekarang, dsb) -->
+      <script type="module" src="/asset/js/login.js"></script>
+
+    <script>
+        // Sinkron password voucher dengan input username voucher saat non-CHAP
+        (function() {
+          let voucherInput = document.getElementById('voucher');
+          let voucherPass = document.getElementById('voucher-password');
+          if (voucherInput && voucherPass) {
+            voucherInput.addEventListener('input', function() {
+              voucherPass.value = voucherInput.value;
+            });
+          }
+        })();
+
+        // doLogin untuk CHAP
+        function doLogin(form) {
+          const checkedTab = document.querySelector('input[type="radio"][name="tab"]:checked');
+          const tabValue = checkedTab ? checkedTab.value : 'member';
+          const username = form.username.value;
+          let password = form.password.value;
+          if (tabValue === 'voucher') {
+            password = username;
+            const hiddenPass = document.getElementById('voucher-password');
+            if (hiddenPass) hiddenPass.value = password;
+          }
+          document.sendin.username.value = username;
+          document.sendin.password.value = hexMD5('$(chap-id)' + password + '$(chap-challenge)');
+          document.sendin.submit();
+          return false;
+        }
+
+         // Password Toggle Functionality
+         (function() {
+          const togglePassword = document.getElementById('togglePassword');
+          const passwordInput = document.getElementById('password');
+          const eyeOpen = document.getElementById('eyeOpen');
+          const eyeSlash = document.getElementById('eyeSlash');
+
+          if (togglePassword && passwordInput && eyeOpen && eyeSlash) {
+            togglePassword.addEventListener('click', function() {
+              // Toggle password visibility
+              const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+              passwordInput.setAttribute('type', type);
+              
+              // Toggle icon visibility
+              if (type === 'text') {
+                eyeOpen.classList.add('hidden');
+                eyeSlash.classList.remove('hidden');
+              } else {
+                eyeOpen.classList.remove('hidden');
+                eyeSlash.classList.add('hidden');
+              }
+            });
+          }
+        })();
+    </script>
+  </body>
+  
+</html>

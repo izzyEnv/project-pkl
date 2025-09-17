@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="expires" content="-1" />
+    <meta name="theme-color" content="#06f" />
+    <link rel="shortcut icon" href="./favicon.ico" />
+    <link rel="stylesheet" href="/asset/style/output.css" />
+    <title>Error | Hotspot</title>
+  </head>
+  <body>
+    <div class="min-h-screen flex items-center justify-center bg-gradient-to-br from-fuchsia-100 via-pink-50 to-purple-100 px-2 py-8 dark:from-slate-900 dark:via-fuchsia-900 dark:to-purple-900">
+      <div class="w-full max-w-md mx-auto rounded-2xl shadow-2xl bg-gradient-to-br from-cyan-400 via-sky-400 to-cyan-400 p-6 md:p-8 relative animate-fadein">
+        <div class="mb-4 text-center">
+          <div class="mx-auto mb-3 grid place-items-center">
+            <svg class="h-12 w-12 text-yellow-300 drop-shadow-lg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/>
+            </svg>
+          </div>
+          <h1 class="text-2xl md:text-3xl font-extrabold text-white drop-shadow-lg">Terjadi Kesalahan</h1>
+          <p class="mt-2 text-white/90 font-medium">$(error)</p>
+        </div>
+
+        <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <a href="$(link-login)" class="inline-flex items-center justify-center rounded-lg border-2 border-white/70 bg-white/80 px-4 py-2 font-bold text-sky-500 shadow transition hover:bg-white">
+            ← Kembali
+          </a>
+        
+        </div>
+      </div>
+    </div>
+
+    <script>
+      document.title = `Error | ${window.location.hostname}`;
+    </script>
+  </body>
+</html>
