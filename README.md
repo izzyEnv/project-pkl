@@ -6,5 +6,5 @@ Template halaman login hotspot MikroTik yang terintegrasi dengan payment gateway
 ## Dokumentasi
 
 Untuk panduan lengkap mengenai instalasi dan konfigurasi, Bisa cek di:
-[gallerycell.my.id](https://gallerycell.my.id)
+[gallerycell.my.id](https://docs.gallerycell.my.id)
 
