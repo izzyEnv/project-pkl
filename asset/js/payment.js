@@ -4,6 +4,7 @@ const getId = (id) => document.getElementById(id);
 
 const bankPayment = ["bcava", "briva", "mandiriva", "bniva", "permatava"];
 
+// fungsi menampilkan qrcode
 function showQRCode(container, qrValue) {
   container.innerHTML = "";
   new QRCode(container, {
@@ -69,10 +70,17 @@ function showPaymentLink(data, dataTrx) {
   }
 }
 
+// render data pembayaran
 async function renderPaymentData() {
   try {
     const data = JSON.parse(localStorage.getItem("trx"));
     const dataTrx = await checkTransactionStatus();
+
+    // Jika transaksi sudah sukses, tampilkan popup sukses.
+    if (dataTrx.status === "success") {
+      showPaymentSuccess();
+      return;
+    }
 
     getId("id").textContent = dataTrx.merchant_ref;
     getId("paymentMethod").textContent =
@@ -103,6 +111,7 @@ async function renderPaymentData() {
   }
 }
 
+// popup sukses pembayaran
 function showPaymentSuccess() {
   const overlay = getId("popupOverlay");
   const container = getId("popupContainer");

@@ -9,8 +9,6 @@ import {
 export async function loadVoucherData() {
   try {
 
-    // // test Delay 5 detik sebelum melanjutkan
-    // await new Promise(resolve => setTimeout(resolve, 5000));
 
     // ambil nomor customer
     getCustomerPhone();

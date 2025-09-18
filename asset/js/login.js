@@ -85,7 +85,6 @@ tabPaket.addEventListener("change", async function () {
 listVoucher.style.display = "none";
 
 // fungsi darkmode
-
 const darkToggle = getId("dark-toggle");
 const html = document.querySelector("html");
 darkToggle.addEventListener("click", function () {
@@ -218,9 +217,4 @@ popupPembayaran.addEventListener("transitionend", function () {
   }
 });
 
-// Untuk mengubah config secara dinamis:
-// window.paymentWarningConfig = {
-//   minPrice: 20000,
-//   groups: [ ... ],
-//   warningText: 'Minimal pembayaran Rp 20.000 untuk metode ini'
-// }
+

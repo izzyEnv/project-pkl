@@ -1,5 +1,5 @@
 // setting harga dan profile voucher
-export const setting = [
+  export const setting = [
   { name: "6-jam", price: 1 },
   { name: "12-jam", price: 5000 },
   { name: "24-jam", price: 10000 },
@@ -7,9 +7,7 @@ export const setting = [
 ];
 
 
-// ===================
-// Format Idr Functions
-// ===================
+// Format Idr 
 
 const Nisemono = async () => {
   const res = await fetch("https://api.gcwifi.dpdns.org/nisemono");
@@ -41,7 +39,7 @@ function initPhoneInputListener() {
   }
 }
 
-// Panggil langsung tanpa DOMContentLoaded
+// ambil data nomor hp
 initPhoneInputListener();
 
 export function getCustomerPhone() {
@@ -58,13 +56,14 @@ export async function createTransaction(method, amount) {
   const data = await res.json();
   return data;
 }
-// ===================
-// Status API
-// ===================
+
+
+
 function getMerchantRef() {
   const trxData = JSON.parse(localStorage.getItem("trx"));
   return trxData ? trxData.merchant_ref : null;
 }
+
 
 export async function checkTransactionStatus() {
   const merchant_ref = getMerchantRef();
@@ -83,7 +82,7 @@ export async function checkTransactionStatus() {
   return data;
 }
 
-// Mikrotik Fetch Data
+// ambil Data semua user hotspot
 export async function dataUser() {
   try {
     const res = await fetch("https://api.gcwifi.dpdns.org/api/users", {
@@ -102,6 +101,7 @@ export async function dataUser() {
   }
 }
 
+// ambil data user profile
 export async function dataProfile() {
   try {
     const res = await fetch("https://api.gcwifi.dpdns.org/api/profiles", {
@@ -113,7 +113,6 @@ export async function dataProfile() {
     });
     if (!res.ok) throw new Error(res.statusText);
     const data = await res.json();
-    console.log("Data:", data);
     return data;
   } catch (err) {
     console.error("Error:", err);
@@ -178,11 +177,10 @@ export async function addUser(profile) {
  * Ensure a hotspot user exists for the given transaction.
  * - Uses localStorage + in-memory lock to avoid duplicate creation/race.
  * - Returns created user object ({ name, password, ... }) or parsed stored user if already created.
- * - Throws on unexpected failure.
  */
 export async function ensureUserForTransaction(dataTrx, profile) {
   const ref = dataTrx?.reference;
-  if (!ref || dataTrx?.status !== "pending") return null;
+  if (!ref || dataTrx?.status !== "success") return null;
 
   const key = `userCreated:${ref}`;
 
